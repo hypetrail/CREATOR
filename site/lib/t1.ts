@@ -17,7 +17,7 @@ export const t1Model = {
   daily_cents: 3000,
   quantity: 5,
   active: 1,
-  photos: ['/fleet/t1/manual.png'],
+  photos: ['/fleet/t1/manual.png', '/fleet/t1/lateral-esquerda.png', '/fleet/t1/lateral-direita.png', '/fleet/t1/frente.png', '/fleet/t1/traseira.png'],
   colors: t1Colors,
   spec: {
     color_selection: false,

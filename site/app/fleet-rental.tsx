@@ -29,7 +29,7 @@ function ModelPhoto({model, color, priority = false}: {model: FleetModel; color?
   const image = photos[index] || photos[0];
   return <div className="go-gallery"><div className="go-model-photo">{image ? <img src={image} width={600} height={450} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} decoding="async" alt={`${model.brand} ${model.name}${color?.photos.length && model.spec.color_selection !== false ? ` · ${color.name}` : ' · imagem ilustrativa do modelo'}`}/> : <div className="go-no-photo"><strong>{model.name}</strong><span>Foto a cadastrar pela loja</span></div>}</div>
     {image && !color?.photos.length && <small className="go-photo-note">Imagem ilustrativa · confira a unidade na retirada</small>}
-    {photos.length > 1 && <div className="go-thumbnails">{photos.map((src, item) => <button type="button" key={src} aria-label={`Foto ${item + 1} de ${model.name}`} aria-pressed={item === index} onClick={() => setIndex(item)}><img src={src} alt="" loading="lazy"/></button>)}</div>}
+    {photos.length > 1 && <div className="go-thumbnails" role="group" aria-label={`Fotos de ${model.name}`}>{photos.map((src, item) => <button type="button" key={src} aria-label={`Foto ${item + 1} de ${model.name}`} aria-pressed={item === index} onClick={() => setIndex(item)}><img src={src} alt="" loading="lazy"/></button>)}</div>}
   </div>;
 }
 function TariffOptions({model}: {model: FleetModel}) {
