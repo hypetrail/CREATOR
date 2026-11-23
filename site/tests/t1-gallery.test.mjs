@@ -37,3 +37,17 @@ test('T1 gallery avoids duplicate images and honors the ten-photo limit', () => 
     assert.equal(photos(db).filter(url => url === '/fleet/t1/frente.png').length, 1);
   } finally { db.close(); }
 });
+
+test('Removing the old T1 cover keeps the new angles in order and other models unchanged', () => {
+  const db = database(['/fleet/t1/manual.png']);
+  const removal = readFileSync(new URL('../drizzle/0014_t1_remove_old_cover.sql', import.meta.url), 'utf8');
+  try {
+    db.exec(migration);
+    db.exec(removal);
+    const expected = ['lateral-esquerda', 'lateral-direita', 'frente', 'traseira'].map(name => `/fleet/t1/${name}.png`);
+    assert.deepEqual(photos(db), expected);
+    db.exec(removal);
+    assert.deepEqual(photos(db), expected);
+    assert.equal(db.prepare("SELECT photos FROM rental_models WHERE id='other'").get().photos, '["/fleet/other.png"]');
+  } finally { db.close(); }
+});
