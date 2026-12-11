@@ -13,7 +13,7 @@ for field in doc.xpath('//input | //select'):
     assert field.xpath('ancestor::label') or field.get('aria-label')
 assert not doc.xpath('//a[contains(@href,"catalogo")]')
 assert len(doc.xpath('//article[contains(@class,"plan-preview")]'))==3
-assert len(doc.xpath('//a[starts-with(@href,"https://wa.me/5519971505878")]'))>=2
+assert len(doc.xpath('//a[starts-with(@href,"https://wa.me/5519971064271")]'))>=2
 assert len(doc.xpath('//input[@type="date"]'))==2
 assert len(doc.xpath('//input[@type="time"]'))==2
 assert not doc.xpath('//section[contains(@class,"hero")]//img')
